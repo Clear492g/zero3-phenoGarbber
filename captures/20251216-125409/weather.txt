@@ -1,0 +1,10 @@
+wind_speed=0.0
+wind_direction=0
+humidity=12.2
+temperature=26.8
+noise=47.7
+pm25=8
+pm10=9
+pressure=101.8
+illuminance=100.0
+rainfall=0.0

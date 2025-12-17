@@ -1,0 +1,8 @@
+fastapi==0.115.5
+uvicorn[standard]==0.27.1
+opencv-python==4.8.0.76
+numpy==1.23.5
+pyudev==0.24.1
+aiofiles==23.2.1
+python-multipart==0.0.6
+wiringpi==2.60.1

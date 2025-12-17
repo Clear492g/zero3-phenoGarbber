@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrangePi Thermal + MS602</title>
+  <style>
+    :root {
+      --bg: #0b1021;
+      --card: #161b2f;
+      --accent: #29c7f7;
+      --text: #e8ecf2;
+      --muted: #91a0b7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 20%, #112040, #0b1021 50%), radial-gradient(circle at 80% 0%, #1c2b4f, transparent 45%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 12px; letter-spacing: 0.5px; }
+    .topbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    button {
+      background: var(--accent);
+      color: #00111a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+    .card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .card header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
+    .badge { padding: 4px 10px; border-radius: 999px; background: rgba(41, 199, 247, 0.15); color: var(--accent); font-size: 12px; }
+    img { width: 100%; border-radius: 10px; background: #05070f; min-height: 180px; object-fit: contain; border: 1px solid rgba(255,255,255,0.08); }
+    .status { color: var(--muted); font-size: 14px; }
+    #save-result { color: var(--muted); font-size: 13px; }
+    .input { padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: var(--text); width: 120px; }
+    ul { margin: 6px 0 0 14px; padding: 0; color: var(--muted); font-size: 13px; }
+    ul li { margin-bottom: 4px; }
+    @media (max-width: 640px) { body { padding: 16px; } h1 { font-size: 20px; } }
+  </style>
+</head>
+<body>
+  <h1>PhenoPGU-Gen4sMT-Grabber</h1>
+  <div class="topbar">
+    <div class="status" id="status">Connecting...</div>
+    <button id="save-btn">Save current frame</button>
+    <div id="save-result"></div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <label for="auto-interval" style="color:var(--muted); font-size:13px;">Auto-save (ms):</label>
+      <input class="input" id="auto-interval" type="number" min="0" step="100" />
+      <button id="auto-apply">Apply</button>
+      <button id="auto-toggle">Start auto-save</button>
+    </div>
+    <div id="auto-status" style="color:var(--muted); font-size:13px;"></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <header><span>Thermal</span><span class="badge">Thermal</span></header>
+      <img id="thermal" alt="Thermal" />
+    </div>
+    <div class="card">
+      <header><span>CH1 480nm</span><span class="badge">CH1</span></header>
+      <img id="480" alt="480nm" />
+    </div>
+    <div class="card">
+      <header><span>CH2 550nm</span><span class="badge">CH2</span></header>
+      <img id="550" alt="550nm" />
+    </div>
+    <div class="card">
+      <header><span>CH3 660nm</span><span class="badge">CH3</span></header>
+      <img id="660" alt="660nm" />
+    </div>
+    <div class="card">
+      <header><span>CH4 720nm</span><span class="badge">CH4</span></header>
+      <img id="720" alt="720nm" />
+    </div>
+    <div class="card">
+      <header><span>CH5 840nm</span><span class="badge">CH5</span></header>
+      <img id="840" alt="840nm" />
+    </div>
+    <div class="card">
+      <header><span>CH6 RGB</span><span class="badge">CH6</span></header>
+      <img id="rgb" alt="RGB" />
+    </div>
+    <div class="card">
+      <header><span>Weather</span><span class="badge">RS485</span></header>
+      <div id="weather-status" class="status">Not connected</div>
+      <ul id="weather-list"></ul>
+    </div>
+  </div>
+  <script src="main.js"></script>
+  <div style="margin-top:24px; color:#91a0b7; font-size:12px;"><div style="margin-top:24px; color:#91a0b7; font-size:14px; font-weight:600;">Powered By Digital Botanical Laboratory 2025</div></div></body>
+</html>
+
